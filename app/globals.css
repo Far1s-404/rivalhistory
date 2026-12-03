@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.995 0 0);
+  --foreground: oklch(0.21 0.006 286);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.006 286);
+  --muted: oklch(0.968 0.001 286);
+  --muted-foreground: oklch(0.52 0.008 286);
+  --border: oklch(0.92 0.002 286);
+  --input: oklch(0.9 0.003 286);
+  --accent: oklch(0.585 0.146 277);
+  --accent-foreground: oklch(0.985 0 0);
+  --accent-subtle: oklch(0.95 0.02 286);
+  --destructive: oklch(0.577 0.215 27);
+  --success: oklch(0.62 0.14 155);
+  --warning: oklch(0.72 0.14 75);
+  --ring: oklch(0.585 0.146 277 / 0.4);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: oklch(0.155 0.005 286);
+  --foreground: oklch(0.93 0.004 286);
+  --card: oklch(0.185 0.005 286);
+  --card-foreground: oklch(0.93 0.004 286);
+  --muted: oklch(0.22 0.005 286);
+  --muted-foreground: oklch(0.63 0.008 286);
+  --border: oklch(0.26 0.005 286);
+  --input: oklch(0.3 0.005 286);
+  --accent: oklch(0.66 0.14 277);
+  --accent-foreground: oklch(0.13 0.02 286);
+  --accent-subtle: oklch(0.25 0.03 286);
+  --destructive: oklch(0.62 0.19 25);
+  --success: oklch(0.68 0.13 160);
+  --warning: oklch(0.75 0.12 80);
+  --ring: oklch(0.66 0.14 277 / 0.5);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-input) transparent;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-input);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  aside, header, .no-print { display: none !important; }
+  main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  main * { color: #111 !important; border-color: #ddd !important; background: transparent !important; }
+}
